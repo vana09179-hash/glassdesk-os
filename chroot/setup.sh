@@ -85,7 +85,9 @@ apt-get install -y -q firefox firefox-l10n-uk || echo "!! firefox-l10n-uk skippe
 
 # ---- Themes: WhiteSur (GPL) — windows, icons, cursors, system-wide ----------
 apt-get install -y -q git sassc libglib2.0-dev-bin gtk2-engines-murrine gtk2-engines-pixbuf
-export HOME=/root
+# WhiteSur resolves $SUDO_USER via getent; the host's "runner" user does not exist in the chroot
+unset SUDO_USER SUDO_UID SUDO_GID SUDO_COMMAND
+export HOME=/root USER=root LOGNAME=root
 set -x
 rm -rf /tmp/ws && mkdir -p /tmp/ws
 git clone --depth=1 https://github.com/vinceliuice/WhiteSur-gtk-theme.git  /tmp/ws/gtk
