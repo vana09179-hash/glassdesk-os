@@ -42,7 +42,8 @@
       <property name="style" type="uint" value="0"/>
     </property>
     <property name="plugin-8" type="string" value="xkb">
-      <property name="display-type" type="uint" value="2"/>
+      <property name="display-type" type="uint" value="1"/>
+      <property name="display-name" type="uint" value="0"/>
       <property name="group-policy" type="uint" value="0"/>
     </property>
     <property name="plugin-4" type="string" value="systray">
@@ -56,8 +57,7 @@
     <property name="plugin-7" type="string" value="clock">
       <property name="mode" type="uint" value="2"/>
       <property name="digital-layout" type="uint" value="3"/>
-      <property name="digital-time-format" type="string" value="%a %-d %b   %H:%M"/>
-      <property name="digital-time-font" type="string" value="Inter Semi-Bold 10"/>
+      <property name="digital-time-format" type="string" value="%a %-d %b  %H:%M"/>
     </property>
   </property>
 </channel>
