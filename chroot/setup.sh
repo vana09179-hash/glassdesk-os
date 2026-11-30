@@ -84,7 +84,7 @@ apt-get update -q
 apt-get install -y -q firefox firefox-l10n-uk || echo "!! firefox-l10n-uk skipped"
 
 # ---- Themes: WhiteSur (GPL) — windows, icons, cursors, system-wide ----------
-apt-get install -y -q git sassc libglib2.0-dev-bin gtk2-engines-murrine gtk2-engines-pixbuf
+apt-get install -y -q git xz-utils gtk2-engines-murrine gtk2-engines-pixbuf
 # WhiteSur resolves $SUDO_USER via getent; the host's "runner" user does not exist in the chroot
 unset SUDO_USER SUDO_UID SUDO_GID SUDO_COMMAND
 export HOME=/root USER=root LOGNAME=root
