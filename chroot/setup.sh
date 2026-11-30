@@ -93,11 +93,18 @@ rm -rf /tmp/ws && mkdir -p /tmp/ws
 git clone --depth=1 https://github.com/vinceliuice/WhiteSur-gtk-theme.git  /tmp/ws/gtk
 git clone --depth=1 https://github.com/vinceliuice/WhiteSur-icon-theme.git /tmp/ws/icons
 git clone --depth=1 https://github.com/vinceliuice/WhiteSur-cursors.git    /tmp/ws/cursors
-( cd /tmp/ws/gtk     && bash ./install.sh -d /usr/share/themes ) </dev/null
-( cd /tmp/ws/icons   && bash ./install.sh -d /usr/share/icons )  </dev/null
-( cd /tmp/ws/cursors && bash ./install.sh ) </dev/null || true
+# GTK/xfwm4/plank themes: use the prebuilt release archives (their installer
+# pulls GNOME bits and dies silently in a chroot)
+for t in WhiteSur-Dark WhiteSur-Light; do
+  tar -xJf /tmp/ws/gtk/release/$t.tar.xz -C /usr/share/themes
+done
+( cd /tmp/ws/icons && bash ./install.sh -d /usr/share/icons ) </dev/null \
+  || echo "!! icon installer returned non-zero, checking result"
+ls -d /usr/share/icons/WhiteSur* || { echo "!! WhiteSur icons missing"; exit 1; }
+rm -rf /usr/share/icons/WhiteSur-cursors
+cp -r /tmp/ws/cursors/dist /usr/share/icons/WhiteSur-cursors
 set +x
-[ -d /usr/share/icons/WhiteSur-cursors ] || cp -r /tmp/ws/cursors/dist /usr/share/icons/WhiteSur-cursors
+ls /usr/share/themes
 ls /usr/share/themes | grep -q '^WhiteSur-Dark$' || { echo "!! WhiteSur GTK theme missing"; exit 1; }
 
 # ---- Language, time, keyboard ----------------------------------------------
