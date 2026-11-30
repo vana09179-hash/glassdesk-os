@@ -17,6 +17,7 @@ for f in /usr/share/backgrounds/xfce/xfce-shapes.svg /usr/share/backgrounds/xfce
 done
 
 gtk-update-icon-cache -q -f /usr/share/icons/hicolor || true
+echo "browser launchers:"; ls /usr/share/applications | grep -i -E 'firefox|browser' || echo "  (none found!)"
 
 # ---- Global menu only if the plugin really got installed --------------------
 XDIR=/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
