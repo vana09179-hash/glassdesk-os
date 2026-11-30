@@ -85,13 +85,16 @@ apt-get install -y -q firefox firefox-l10n-uk || echo "!! firefox-l10n-uk skippe
 
 # ---- Themes: WhiteSur (GPL) — windows, icons, cursors, system-wide ----------
 apt-get install -y -q git sassc libglib2.0-dev-bin gtk2-engines-murrine gtk2-engines-pixbuf
+export HOME=/root
+set -x
 rm -rf /tmp/ws && mkdir -p /tmp/ws
-git clone -q --depth=1 https://github.com/vinceliuice/WhiteSur-gtk-theme.git  /tmp/ws/gtk
-git clone -q --depth=1 https://github.com/vinceliuice/WhiteSur-icon-theme.git /tmp/ws/icons
-git clone -q --depth=1 https://github.com/vinceliuice/WhiteSur-cursors.git    /tmp/ws/cursors
-( cd /tmp/ws/gtk     && ./install.sh -d /usr/share/themes )
-( cd /tmp/ws/icons   && ./install.sh -d /usr/share/icons )
-( cd /tmp/ws/cursors && ./install.sh ) || true
+git clone --depth=1 https://github.com/vinceliuice/WhiteSur-gtk-theme.git  /tmp/ws/gtk
+git clone --depth=1 https://github.com/vinceliuice/WhiteSur-icon-theme.git /tmp/ws/icons
+git clone --depth=1 https://github.com/vinceliuice/WhiteSur-cursors.git    /tmp/ws/cursors
+( cd /tmp/ws/gtk     && bash ./install.sh -d /usr/share/themes ) </dev/null
+( cd /tmp/ws/icons   && bash ./install.sh -d /usr/share/icons )  </dev/null
+( cd /tmp/ws/cursors && bash ./install.sh ) </dev/null || true
+set +x
 [ -d /usr/share/icons/WhiteSur-cursors ] || cp -r /tmp/ws/cursors/dist /usr/share/icons/WhiteSur-cursors
 ls /usr/share/themes | grep -q '^WhiteSur-Dark$' || { echo "!! WhiteSur GTK theme missing"; exit 1; }
 
