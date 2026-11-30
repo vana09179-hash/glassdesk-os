@@ -37,7 +37,7 @@ EOF
 # ---- Installer branding (copy the stock one, rename) ------------------------
 B=/etc/calamares/branding/glassdesk
 if [ -d /usr/share/calamares/branding/default ]; then
-  rm -rf "$B"; cp -r /usr/share/calamares/branding/default "$B"
+  rm -rf "$B"; mkdir -p "$(dirname "$B")"; cp -r /usr/share/calamares/branding/default "$B"
   sed -i -E \
     -e 's/^componentName:.*/componentName:  glassdesk/' \
     -e 's/^(\s*(productName|shortProductName|bootloaderEntryName):\s*).*/\1GlassDesk/' \
