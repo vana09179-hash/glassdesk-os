@@ -17,7 +17,9 @@ item() { # id desktop-file
 A=/usr/share/applications
 item launchpad "$A/glassdesk-launchpad.desktop"
 item files     "$A/thunar.desktop"
-item browser   "$A/firefox.desktop"
+BROWSER=$(ls "$A"/firefox*.desktop /usr/local/share/applications/firefox*.desktop 2>/dev/null | head -1)
+[[ -z "$BROWSER" ]] && BROWSER=$(grep -l '^Exec=.*firefox' "$A"/*.desktop 2>/dev/null | head -1)
+item browser   "$BROWSER"
 item terminal  "$A/xfce4-terminal.desktop"
 item editor    "$A/org.xfce.mousepad.desktop"
 item settings  "$A/xfce-settings-manager.desktop"
