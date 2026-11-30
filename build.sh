@@ -75,7 +75,7 @@ du -sx --block-size=1 "$CH" | cut -f1 > "$ISO/casper/filesystem.size"
 log "SquashFS (xz, takes a while)"
 mksquashfs "$CH" "$ISO/casper/filesystem.squashfs" \
   -comp xz -b 1M -Xdict-size 100% -noappend -no-progress \
-  -e "$CH/proc/*" "$CH/sys/*" "$CH/dev/*" "$CH/run/*" "$CH/tmp/*"
+  -wildcards -e 'proc/*' 'sys/*' 'run/*' 'tmp/*'
 
 echo "$NAME $VER \"Liquid\" - Release amd64 ($(date +%Y%m%d))" > "$ISO/.disk/info"
 cp iso/grub.cfg "$ISO/boot/grub/grub.cfg"
