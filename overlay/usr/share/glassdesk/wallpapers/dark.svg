@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+  <defs>
+    <filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="170"/></filter>
+  </defs>
+  <rect width="2560" height="1440" fill="#0b0d1f"/>
+  <g filter="url(#b)">
+    <ellipse cx="520"  cy="1180" rx="760" ry="420" fill="#1f4bff"/>
+    <ellipse cx="1500" cy="980"  rx="900" ry="360" fill="#7a2cff" transform="rotate(-14 1500 980)"/>
+    <ellipse cx="2180" cy="420"  rx="560" ry="520" fill="#ff4f7b"/>
+    <ellipse cx="1020" cy="260"  rx="620" ry="260" fill="#0fb5ff" opacity=".8"/>
+  </g>
+</svg>

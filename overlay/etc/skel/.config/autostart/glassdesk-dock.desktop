@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=GlassDesk dock
+Exec=sh -c "sleep 2; plank"
+OnlyShowIn=XFCE;

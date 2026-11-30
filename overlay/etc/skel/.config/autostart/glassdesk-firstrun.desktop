@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=GlassDesk first run
+Exec=/usr/local/bin/glassdesk-firstrun
+OnlyShowIn=XFCE;

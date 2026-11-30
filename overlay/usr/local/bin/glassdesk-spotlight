@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+pkill -x rofi && exit 0
+exec rofi -show drun -theme "$HOME/.config/rofi/spotlight.rasi"

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# glassdesk-theme dark|light — switch the whole look (windows, icons, wallpaper)
+MODE="${1:-dark}"
+W=/usr/share/glassdesk/wallpapers
+case "$MODE" in
+  dark)  GTK=WhiteSur-Dark;  ICO=WhiteSur-dark;  WALL="$W/dark.png";;
+  light) GTK=WhiteSur-Light; ICO=WhiteSur-light; WALL="$W/light.png";;
+  *) echo "usage: glassdesk-theme dark|light"; exit 1;;
+esac
+set_x() { xfconf-query -c "$1" -p "$2" -s "$4" 2>/dev/null || xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4"; }
+
+set_x xsettings /Net/ThemeName     string "$GTK"
+set_x xsettings /Net/IconThemeName string "$ICO"
+set_x xfwm4     /general/theme     string "$GTK"
+
+# wallpaper on every monitor and workspace
+for p in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep -E 'last-image$'); do
+  xfconf-query -c xfce4-desktop -p "$p" -s "$WALL"
+done
+for m in $(xrandr --listactivemonitors 2>/dev/null | awk 'NR>1{print $NF}'); do
+  for ws in 0 1 2 3; do
+    set_x xfce4-desktop "/backdrop/screen0/monitor$m/workspace$ws/last-image"  string "$WALL"
+    set_x xfce4-desktop "/backdrop/screen0/monitor$m/workspace$ws/image-style" int 5
+  done
+done
+
+mkdir -p "$HOME/.config"
+echo "$MODE" > "$HOME/.config/glassdesk-mode"

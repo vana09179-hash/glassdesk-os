@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Liquid glass: picom with GLX blur. Falls back to xrender (no blur) on weak/virtual GPUs.
+pkill -x picom 2>/dev/null; sleep 0.3
+CONF="$HOME/.config/picom/picom.conf"
+picom --config "$CONF" -b 2>/dev/null || picom --config "$CONF" --backend xrender -b

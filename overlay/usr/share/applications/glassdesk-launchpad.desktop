@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Launchpad
+Comment=Усі програми
+Icon=glassdesk-launchpad
+Exec=/usr/local/bin/glassdesk-launchpad
+NoDisplay=true

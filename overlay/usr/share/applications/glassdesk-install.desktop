@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Встановити GlassDesk
+Name[en]=Install GlassDesk
+Comment=Встановити систему на диск
+Icon=calamares
+Exec=sh -c "sudo -E calamares"
+Terminal=false
+Categories=System;

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Added on top of the XFCE defaults (xfconf merges with /etc/xdg) -->
+<channel name="xfce4-keyboard-shortcuts" version="1.0">
+  <property name="commands" type="empty">
+    <property name="custom" type="empty">
+      <property name="&lt;Super&gt;space" type="string" value="/usr/local/bin/glassdesk-spotlight"/>
+      <property name="&lt;Super&gt;a" type="string" value="/usr/local/bin/glassdesk-launchpad"/>
+      <property name="F4" type="string" value="/usr/local/bin/glassdesk-launchpad"/>
+      <property name="&lt;Super&gt;e" type="string" value="thunar"/>
+      <property name="&lt;Super&gt;t" type="string" value="xfce4-terminal"/>
+      <property name="&lt;Shift&gt;&lt;Super&gt;3" type="string" value="xfce4-screenshooter -f"/>
+      <property name="&lt;Shift&gt;&lt;Super&gt;4" type="string" value="xfce4-screenshooter -r"/>
+    </property>
+  </property>
+  <property name="xfwm4" type="empty">
+    <property name="custom" type="empty">
+      <property name="&lt;Super&gt;q" type="string" value="close_window_key"/>
+      <property name="&lt;Super&gt;m" type="string" value="hide_window_key"/>
+    </property>
+  </property>
+</channel>

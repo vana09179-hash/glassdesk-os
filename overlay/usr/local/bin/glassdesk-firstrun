@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# First login of every user: wallpaper, dock items, dock theme. Removes itself.
+sleep 3
+BIN=/usr/local/bin
+
+"$BIN/glassdesk-theme" "$(cat "$HOME/.config/glassdesk-mode" 2>/dev/null || echo dark)"
+
+# ---- Dock items --------------------------------------------------------------
+L="$HOME/.config/plank/dock1/launchers"
+mkdir -p "$L"; rm -f "$L"/*.dockitem
+ITEMS=()
+item() { # id desktop-file
+  [[ -f "$2" ]] || return 0
+  printf '[PlankDockItemPreferences]\nLauncher=file://%s\n' "$2" > "$L/$1.dockitem"
+  ITEMS+=("'$1.dockitem'")
+}
+A=/usr/share/applications
+item launchpad "$A/glassdesk-launchpad.desktop"
+item files     "$A/thunar.desktop"
+item browser   "$A/firefox.desktop"
+item terminal  "$A/xfce4-terminal.desktop"
+item editor    "$A/org.xfce.mousepad.desktop"
+item settings  "$A/xfce-settings-manager.desktop"
+grep -q 'boot=casper' /proc/cmdline && item install "$A/glassdesk-install.desktop"
+
+P=net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/
+gsettings set $P dock-items "[$(IFS=,; echo "${ITEMS[*]}")]"
+gsettings set $P theme 'LiquidGlass'
+gsettings set $P icon-size 48
+gsettings set $P zoom-enabled true
+gsettings set $P zoom-percent 160
+gsettings set $P hide-mode 'window-dodge'
+gsettings set $P position 'bottom'
+gsettings set $P alignment 'center'
+gsettings set $P show-dock-item false
+
+pkill -x plank; sleep 0.5
+setsid plank >/dev/null 2>&1 &
+
+rm -f "$HOME/.config/autostart/glassdesk-firstrun.desktop"

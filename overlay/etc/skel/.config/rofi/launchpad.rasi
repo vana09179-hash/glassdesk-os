@@ -1,0 +1,31 @@
+configuration {
+  show-icons: true;
+  drun-display-format: "{name}";
+  display-drun: "";
+}
+* {
+  font: "Inter 11";
+  background-color: transparent;
+  text-color: #ffffff;
+}
+window {
+  fullscreen: true;
+  background-color: #0000005a;
+  padding: 5% 11%;
+}
+mainbox  { spacing: 44px; children: [ inputbar, listview ]; }
+inputbar {
+  margin: 0 36%;
+  padding: 7px 14px;
+  border: 1px;
+  border-color: #ffffff40;
+  border-radius: 10px;
+  background-color: #ffffff22;
+  children: [ entry ];
+}
+entry    { placeholder: "Пошук"; placeholder-color: #ffffffa0; horizontal-align: 0.5; }
+listview { columns: 7; lines: 5; spacing: 26px; fixed-columns: true; scrollbar: false; flow: horizontal; }
+element  { orientation: vertical; padding: 14px 8px; border-radius: 20px; spacing: 10px; }
+element selected { background-color: #ffffff24; }
+element-icon { size: 84px; horizontal-align: 0.5; }
+element-text { horizontal-align: 0.5; text-color: inherit; }

@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=GlassDesk glass
+Exec=/usr/local/bin/glassdesk-compositor
+OnlyShowIn=XFCE;
